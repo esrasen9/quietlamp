@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odak Kilidi · Odaya katıl</title>
+<meta name="apple-itunes-app" content="app-id=6838459144">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{background:#16141d;color:#f3ede4;min-height:100vh;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:-apple-system,system-ui,sans-serif}
+  h1{font-family:ui-serif,"New York",Georgia,serif;font-weight:500}
+  main{max-width:420px;padding:32px 20px}
+  .icon{width:84px;height:84px;border-radius:19px}
+  h1{font-size:28px;margin:12px 0 8px}
+  p{opacity:.85;line-height:1.5}
+  .code{font:700 40px ui-monospace,Menlo,monospace;letter-spacing:8px;border:1px solid #3a3542;border-radius:18px;padding:16px;margin:20px 0}
+  a.btn{display:block;background:#e7b876;color:#16141d;text-decoration:none;font-weight:700;padding:16px;border-radius:16px;margin:12px 0}
+  a.sub{color:#fff;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <h1 id="title">Bir arkadaşın seni odasına çağırıyor</h1>
+  <p id="lead">Odak Kilidi'nde birlikte odaklanın, kim şu an çalışıyor görün.</p>
+  <div class="code" id="code">······</div>
+  <a class="btn" id="open" href="#">Uygulamada aç</a>
+  <a class="sub" id="store" href="https://apps.apple.com/app/id6838459144">Uygulama yüklü değil mi? App Store'dan indir</a>
+  <p id="hint" style="margin-top:24px;font-size:14px">Uygulamada Birlikte sekmesinde "Arkadaşının odasına katıl" alanına bu kodu da yazabilirsin.</p>
+</main>
+<script>
+  var code = (new URLSearchParams(location.search).get('k') || '').toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 6);
+  document.getElementById('code').textContent = code || '······';
+  var link = 'odakkilidi://oda/' + code;
+  document.getElementById('open').href = link;
+  if (!/^tr/i.test(navigator.language || '')) {
+    document.documentElement.lang = 'en';
+    document.title = 'Quietlamp · Join a room';
+    document.getElementById('title').textContent = 'A friend invited you to their room';
+    document.getElementById('lead').textContent = 'Focus together on Quietlamp and see who is working right now.';
+    document.getElementById('open').textContent = 'Open in the app';
+    document.getElementById('store').textContent = "Don't have the app? Get it on the App Store";
+    document.getElementById('hint').textContent = 'You can also type this code under "Join a friend’s room" in the Together tab.';
+  }
+  if (code) { setTimeout(function () { location.href = link; }, 300); }
+</script>
+</body>
+</html>
