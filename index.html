@@ -6,13 +6,19 @@
 <title>Quietlamp · Telefonu kilitle, tek işe odaklan</title>
 <meta name="description" content="Quietlamp, dikkat dağıtan uygulamaları seans boyunca kilitleyen bir odak sayacıdır. Sınav, ders, iş, kitap ya da kendi projen için.">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<script>
+  // Türkçe olmayan tarayıcılar İngilizce sayfaya gider; "Türkçe" bağlantısından gelen (?tr) yönlendirilmez.
+  if (location.search.indexOf("tr") === -1 && !/^tr\b/i.test(navigator.language || "")) location.replace("en.html");
+</script>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
   <header><img src="icon.png" alt="" width="64" height="64"><div><h1>Quietlamp</h1><p class="muted">Odak sayacı ve uygulama kilidi</p></div></header>
 
   <p class="lead">Süreyi seç, seansı başlat. Dikkatini dağıtan uygulamalar seans bitene kadar açılmaz. Sınava hazırlık, ders, iş, kitap ya da kendi projen için.</p>
+
+  <p class="get"><a href="https://apps.apple.com/app/id6838459144">App Store'dan indir</a><span>iPhone ve iPad</span></p>
 
   <h2>Neler yapar?</h2>
   <ul>
@@ -31,7 +37,9 @@
   <p>Soru ve önerilerini <a href="mailto:quietlamp.help@outlook.com">quietlamp.help@outlook.com</a> adresine yazabilirsin.</p>
 
   <p class="note">Quietlamp’in ÖSYM, MEB ya da herhangi bir kamu kurumuyla bağlantısı yoktur.</p>
-  <footer><a href="gizlilik.html">Gizlilik Politikası</a> · <a href="en.html">English</a></footer>
+  <p class="get end"><a href="https://apps.apple.com/app/id6838459144">App Store'dan indir</a><span>iPhone ve iPad</span></p>
+
+  <footer><a href="gizlilik.html">Gizlilik Politikası</a> · <a href="en.html">English</a> · <a href="https://www.instagram.com/quietlampapp/">Instagram</a> · <a href="https://www.youtube.com/@quietlampapp">YouTube</a></footer>
 </main>
 </body>
 </html>
