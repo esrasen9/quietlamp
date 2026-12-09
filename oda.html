@@ -2,32 +2,68 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quietlamp · Odaya katıl</title>
 <meta name="apple-itunes-app" content="app-id=6838459144">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#161129">
+<link rel="icon" href="icon.png">
 <style>
-  body{background:#16141d;color:#f3ede4;min-height:100vh;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:-apple-system,system-ui,sans-serif}
-  h1{font-family:ui-serif,"New York",Georgia,serif;font-weight:500}
-  main{max-width:420px;padding:32px 20px}
-  .icon{width:84px;height:84px;border-radius:19px}
-  h1{font-size:28px;margin:12px 0 8px}
-  p{opacity:.85;line-height:1.5}
-  .code{font:700 40px ui-monospace,Menlo,monospace;letter-spacing:8px;border:1px solid #3a3542;border-radius:18px;padding:16px;margin:20px 0}
-  a.btn{display:block;background:#e7b876;color:#16141d;text-decoration:none;font-weight:700;padding:16px;border-radius:16px;margin:12px 0}
-  a.sub{color:#fff;opacity:.8}
+  :root { --ink: #14111a; --cream: #f3ede4; --amber: #edbd78; --glow: 255, 199, 115;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --desk: clamp(64px, 11vh, 120px); --lamp: clamp(150px, min(22vw, 30vh), 300px); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: #120c0f; }
+  body { margin: 0; color: var(--cream); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  .scene { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+    padding-bottom: calc(var(--desk) + var(--lamp) * .5);
+    background: linear-gradient(180deg, rgba(10, 8, 20, .55), rgba(10, 8, 20, 0) 45%), linear-gradient(90deg, #161129 0%, #1e1b4f 30%, #25246c 52%, #43224f 76%, #74301f 100%); }
+  .brand { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; text-decoration: none; color: var(--amber);
+    margin: calc(clamp(18px, 3vh, 30px) + env(safe-area-inset-top)) clamp(22px, 6vw, 96px) 0;
+    font: 600 13px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  main { position: relative; z-index: 5; width: 100%; max-width: 480px; margin: auto; padding: clamp(28px, 6vh, 56px) 22px 0; text-align: center; }
+  h1 { margin: 0; font: 400 clamp(34px, 8.6vw, 50px)/1.04 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+  h1 em { color: var(--amber); }
+  #lead { margin: 16px auto 0; max-width: 24em; color: rgba(243, 237, 228, .84); }
+  .card { margin-top: clamp(22px, 4vh, 34px); padding: 20px; border-radius: 28px; background: rgba(20, 17, 26, .46); border: 1px solid rgba(243, 237, 228, .18);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8); }
+  .label { margin: 2px 0 10px; font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--amber); }
+  .code { font: 600 clamp(32px, 10vw, 44px)/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; padding-left: .2em; margin: 0 0 18px; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 14px 20px; border-radius: 999px; text-decoration: none;
+    font: 700 18px/1.2 var(--sans); color: #1b1410; background: linear-gradient(180deg, #f3cc8e, #e4ae66);
+    box-shadow: 0 0 0 1px rgba(255, 236, 200, .5) inset, 0 16px 44px -12px rgba(var(--glow), .7); }
+  .btn::before { content: ""; flex: none; width: 11px; height: 11px; margin-right: 11px; border-radius: 50%; background: #fff6df; box-shadow: 0 0 0 3px rgba(255, 255, 255, .28), 0 0 16px 5px rgba(255, 246, 223, .9); }
+  .sub { display: inline-block; margin-top: 18px; color: var(--cream); text-underline-offset: 3px; text-decoration-thickness: 1px; font-size: 16px; }
+  #hint { margin: 16px auto 0; max-width: 26em; font-size: 14.5px; color: rgba(243, 237, 228, .68); }
+  .desk { position: absolute; left: 0; right: 0; bottom: 0; height: var(--desk); background: linear-gradient(180deg, #291a1a, #120c0f); }
+  .desk::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(10px, 2vh, 18px);
+    background: linear-gradient(90deg, rgba(var(--glow), .7), rgba(var(--glow), .2) 45%, transparent 80%), linear-gradient(180deg, #6b4533, #4d3026); }
+  .lamp { position: absolute; z-index: 3; left: calc(var(--lamp) * -.2); bottom: calc(var(--desk) - 1px); width: calc(var(--lamp) * 1.2174); height: var(--lamp); pointer-events: none; }
+  .beam { position: absolute; z-index: 2; left: calc(var(--lamp) * .3); right: -10%; bottom: var(--desk); height: var(--lamp); pointer-events: none; mix-blend-mode: screen; filter: blur(calc(var(--lamp) * .08)); }
+  .beam::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(var(--glow), .42), rgba(var(--glow), .18) 45%, rgba(255, 153, 92, .1));
+    clip-path: polygon(calc(var(--lamp) * .08) calc(100% - var(--lamp) * .36), 100% 30%, 100% 100%, 0 100%); }
 </style>
 </head>
 <body>
-<main>
-  <img class="icon" src="icon.png" alt="">
-  <h1 id="title">Bir arkadaşın seni odasına çağırıyor</h1>
-  <p id="lead">Quietlamp'te birlikte odaklanın, kim şu an çalışıyor görün.</p>
-  <div class="code" id="code">······</div>
-  <a class="btn" id="open" href="#">Uygulamada aç</a>
-  <a class="sub" id="store" href="https://apps.apple.com/app/id6838459144">Uygulama yüklü değil mi? App Store'dan indir</a>
-  <p id="hint" style="margin-top:24px;font-size:14px">Uygulamada Birlikte sekmesinde "Arkadaşının odasına katıl" alanına bu kodu da yazabilirsin.</p>
-</main>
+<div class="scene">
+  <a class="brand" id="home" href="./" lang="en"><img src="icon.png" alt="" width="28" height="28">Quietlamp</a>
+  <main>
+    <h1 id="title">Arkadaşın seni <em>odasına çağırıyor.</em></h1>
+    <p id="lead">Quietlamp’te aynı odada çalışın, o an kimin çalıştığını görün.</p>
+    <div class="card">
+      <p class="label" id="label">Oda kodu</p>
+      <p class="code" id="code">······</p>
+      <a class="btn" id="open" href="#">Uygulamada aç</a>
+    </div>
+    <a class="sub" id="store" href="https://apps.apple.com/app/id6838459144">Uygulama yüklü değil mi? App Store’dan indir</a>
+    <p id="hint">Bu kodu uygulamada, Birlikte sekmesindeki “Arkadaşının odasına katıl” alanına da yazabilirsin.</p>
+  </main>
+  <div class="beam" aria-hidden="true"></div>
+  <img class="lamp" src="art/lamp-on.png" alt="" width="560" height="460">
+  <div class="desk" aria-hidden="true"></div>
+</div>
 <script>
   var code = (new URLSearchParams(location.search).get('k') || '').toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 6);
   document.getElementById('code').textContent = code || '······';
@@ -36,11 +72,12 @@
   if (!/^tr/i.test(navigator.language || '')) {
     document.documentElement.lang = 'en';
     document.title = 'Quietlamp · Join a room';
-    document.getElementById('title').textContent = 'A friend invited you to their room';
-    document.getElementById('lead').textContent = 'Focus together on Quietlamp and see who is working right now.';
+    document.getElementById('title').innerHTML = 'A friend invited you <em>to their room.</em>';
+    document.getElementById('lead').textContent = 'Work in the same room on Quietlamp and see who’s focusing right now.';
+    document.getElementById('label').textContent = 'Room code';
     document.getElementById('open').textContent = 'Open in the app';
-    document.getElementById('store').textContent = "Don't have the app? Get it on the App Store";
-    document.getElementById('hint').textContent = 'You can also type this code under "Join a friend’s room" in the Together tab.';
+    document.getElementById('store').textContent = 'Don’t have the app? Get it on the App Store';
+    document.getElementById('hint').textContent = 'You can also type this code under “Join a friend’s room” in the Together tab.';
   }
   if (code) { setTimeout(function () { location.href = link; }, 300); }
 </script>

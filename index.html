@@ -1,45 +1,26 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quietlamp · Telefonu kilitle, tek işe odaklan</title>
-<meta name="description" content="Quietlamp, dikkat dağıtan uygulamaları seans boyunca kilitleyen bir odak sayacıdır. Sınav, ders, iş, kitap ya da kendi projen için.">
+<title>Quietlamp</title>
+<meta name="description" content="Quietlamp is a focus timer that locks distracting apps for the length of a session, with quiet rooms to work alongside friends.">
 <link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css?v=6">
 <script>
-  // Türkçe olmayan tarayıcılar İngilizce sayfaya gider; "Türkçe" bağlantısından gelen (?tr) yönlendirilmez.
-  if (location.search.indexOf("tr") === -1 && !/^tr\b/i.test(navigator.language || "")) location.replace("en.html");
+  // Varsayılan İngilizce; ziyaretçi dil menüsünden seçtiyse o dil açılır.
+  (function () {
+    var codes = ['en', 'tr', 'de', 'es', 'fr', 'pt', 'it'], pick = null;
+    try { pick = localStorage.getItem("lang"); } catch (e) {}
+    if (codes.indexOf(pick) === -1) pick = null;
+    location.replace((pick || "en") + "/");
+  })();
 </script>
-<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
-  <header><img src="icon.png" alt="" width="64" height="64"><div><h1>Quietlamp</h1><p class="muted">Odak sayacı ve uygulama kilidi</p></div></header>
-
-  <p class="lead">Süreyi seç, seansı başlat. Dikkatini dağıtan uygulamalar seans bitene kadar açılmaz. Sınava hazırlık, ders, iş, kitap ya da kendi projen için.</p>
-
-  <p class="get"><a href="https://apps.apple.com/app/id6838459144">App Store'dan indir</a><span>iPhone ve iPad</span></p>
-
-  <h2>Neler yapar?</h2>
-  <ul>
-    <li>Seans boyunca yalnızca seçtiğin uygulamaları kilitler; kilit ücretsizdir</li>
-    <li>Günün hedeflerini Plan sekmesinde iki dokunuşla koyarsın: "Bugün 1 saat Matematik" gibi</li>
-    <li>Arkadaşlarınla bir odada buluşur, kim şu an çalışıyor görürsün</li>
-    <li>Sayaç kilit ekranında ve Dynamic Island'da görünür; ana ekran araçları da var</li>
-    <li>Gökyüzü, Bahçe, Pofi, Bip, Lo-fi ya da Sade: sana uyan tarzı seçersin</li>
-    <li>Günlük hedefini, serini ve konulara göre süreni gösterir; sınavın varsa geri sayar</li>
-  </ul>
-
-  <h2>Gizlilik</h2>
-  <p>Hesap ve reklam yok. Seansların ve işlerin cihazında kalır. Ayrıntılar için <a href="gizlilik.html">Gizlilik Politikası</a>.</p>
-
-  <h2>Destek</h2>
-  <p>Soru ve önerilerini <a href="mailto:quietlamp.help@outlook.com">quietlamp.help@outlook.com</a> adresine yazabilirsin.</p>
-
-  <p class="note">Quietlamp’in ÖSYM, MEB ya da herhangi bir kamu kurumuyla bağlantısı yoktur.</p>
-  <p class="get end"><a href="https://apps.apple.com/app/id6838459144">App Store'dan indir</a><span>iPhone ve iPad</span></p>
-
-  <footer><a href="gizlilik.html">Gizlilik Politikası</a> · <a href="en.html">English</a> · <a href="https://www.instagram.com/quietlampapp/">Instagram</a> · <a href="https://www.youtube.com/@quietlampapp">YouTube</a></footer>
+  <header><img src="icon.png" alt="" width="64" height="64"><h1>Quietlamp</h1></header>
+  <p class="langs"><a class="pill" href="en/" lang="en">English</a><a class="pill" href="tr/" lang="tr">Türkçe</a><a class="pill" href="de/" lang="de">Deutsch</a><a class="pill" href="es/" lang="es">Español</a><a class="pill" href="fr/" lang="fr">Français</a><a class="pill" href="pt/" lang="pt-BR">Português</a><a class="pill" href="it/" lang="it">Italiano</a></p>
 </main>
 </body>
 </html>
